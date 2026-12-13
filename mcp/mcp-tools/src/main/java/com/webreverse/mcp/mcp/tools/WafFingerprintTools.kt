@@ -94,14 +94,14 @@ object WafFingerprintTools {
                 cost = 1,
                 reliability = 95,
             ) { args ->
-                val autoCollect = f.bool(args, "autoCollect", true)
+                val autoCollect = ToolArgs.bool(args, "autoCollect", true)
 
-                var cookies = f.str(args, "cookies")
-                var headers = f.str(args, "headers")
-                var js = f.str(args, "js")
-                var html = f.str(args, "html")
-                var urls = f.str(args, "urls")
-                var storage = f.str(args, "storage")
+                var cookies = ToolArgs.str(args, "cookies")
+                var headers = ToolArgs.str(args, "headers")
+                var js = ToolArgs.str(args, "js")
+                var html = ToolArgs.str(args, "html")
+                var urls = ToolArgs.str(args, "urls")
+                var storage = ToolArgs.str(args, "storage")
 
                 var collected = false
                 if (autoCollect) {
@@ -146,7 +146,7 @@ object WafFingerprintTools {
                     )
                 }
 
-                val topN = f.optInt(args, "topN") ?: 10
+                val topN = ToolArgs.optInt(args, "topN") ?: 10
                 val input = WafDetectInput(
                     cookies = cookies,
                     headers = headers,
