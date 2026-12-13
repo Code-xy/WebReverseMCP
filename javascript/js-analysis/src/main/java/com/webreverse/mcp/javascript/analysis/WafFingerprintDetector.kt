@@ -92,7 +92,7 @@ object WafFingerprintDetector {
                 "用 reverse.backfill_environment 补浏览器环境；VM 调度器可用 jsvmp.* 一族分析。",
             listOf(
                 c("DXID", 45, "顶象设备 ID"), c("dxid", 35), c("dx_", 15),
-                j("sdenv", 45, "顶象 VM 运行时"), j("window.sdenv", 40), j("_$de", 25),
+                j("sdenv", 45, "顶象 VM 运行时"), j("window.sdenv", 40), j("\$_de", 25),
                 j("dingxiang", 30), u("dingxiang-inc", 25),
             ),
         ),
