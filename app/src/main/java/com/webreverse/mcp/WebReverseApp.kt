@@ -5,11 +5,20 @@ import com.webreverse.mcp.core.common.util.Redactor
 import com.webreverse.mcp.core.common.util.WorkDir
 import com.webreverse.mcp.core.logging.LogCategory
 import com.webreverse.mcp.di.AppContainer
+import com.webreverse.mcp.mcp.McpForegroundService
 import com.webreverse.mcp.mcp.tools.terminal.TerminalPaths
 import timber.log.Timber
+import java.io.File
+import java.util.Date
 
 /**
  * 应用入口：持有全局 DI 容器。
+ *
+ * 【P0 增强】
+ *  - 全局未捕获异常兜底：crash 落盘到 filesDir/crash/（原实现崩溃只进 logcat，
+ *    且容易被后续日志冲掉，"开着开着中断"往往查不到现场）
+ *  - 进程重建后恢复：若 Server 处于"期望运行"态，拉起前台服务（配合 START_STICKY
+ *    与 Watchdog，形成"进程被杀 → 自动恢复"的闭环）
  */
 class WebReverseApp : Application() {
 
@@ -18,6 +27,8 @@ class WebReverseApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        installCrashGuard()
+
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
@@ -32,5 +43,39 @@ class WebReverseApp : Application() {
         Redactor.init(this)
         container = AppContainer(this)
         container.logger.i(LogCategory.APP, "WebReverseMCP 启动完成")
+
+        // P0：进程重建后自愈 —— 上次 Server 处于"期望运行"态则恢复前台服务
+        runCatching {
+            if (container.mcpServerManager.shouldAutoRun()) {
+                McpForegroundService.start(this)
+            }
+        }
+    }
+
+    /** 全局未捕获异常处理器：把崩溃现场落盘，便于事后定位"中断"原因。 */
+    private fun installCrashGuard() {
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
+            runCatching { dumpCrash(thread, throwable) }
+            // 仍需交给系统默认处理，保证崩溃行为不被吞掉（否则会变成"静默退出"）
+            previous?.uncaughtException(thread, throwable)
+        }
+    }
+
+    private fun dumpCrash(thread: Thread, throwable: Throwable) {
+        val dir = File(filesDir, "crash")
+        if (!dir.exists()) dir.mkdirs()
+        val file = File(dir, "crash-${System.currentTimeMillis()}.txt")
+        file.writeText(
+            buildString {
+                appendLine("time=${Date()}")
+                appendLine("thread=${thread.name}")
+                appendLine("process=${packageName}")
+                appendLine()
+                appendLine(throwable.stackTraceToString())
+            },
+        )
+        // 只保留最近 10 份，避免无限增长
+        dir.listFiles()?.sortedByDescending { it.lastModified() }?.drop(10)?.forEach { it.delete() }
     }
 }

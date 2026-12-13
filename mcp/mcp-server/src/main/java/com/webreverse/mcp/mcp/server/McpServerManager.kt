@@ -30,6 +30,11 @@ import java.net.ServerSocket
 /**
  * MCP Server 管理器：负责 Server 生命周期、配置持久化、连接管理。
  * 提供给 UI 层（MCP Server 管理页面）使用。
+ *
+ * 【修复版 · P0 增强】
+ *  - 新增"期望运行"意图持久化（[shouldAutoRun]）：进程被杀重建 / 开机 / 前台服务
+ *    重启后仍能知道"用户希望 Server 运行"，从而自愈恢复（原实现只在内存里）。
+ *  - 新增看门狗（[startWatchdog]）：周期巡检，状态非 RUNNING 且期望运行则自动重启。
  */
 class McpServerManager(
     private val context: Context,
@@ -44,6 +49,16 @@ class McpServerManager(
     // 用户修改端口并保存后，重启 APP 仍使用该端口。
     private val portPrefs = context.applicationContext
         .getSharedPreferences("mcp_prefs", Context.MODE_PRIVATE)
+
+    /**
+     * 是否处于"期望运行"状态。
+     * 供前台服务 / 开机自启 / 看门狗判定，并在进程重建后恢复 Server。
+     */
+    fun shouldAutoRun(): Boolean = portPrefs.getBoolean(KEY_DESIRED_RUNNING, false)
+
+    private fun persistDesiredRunning(running: Boolean) {
+        portPrefs.edit().putBoolean(KEY_DESIRED_RUNNING, running).apply()
+    }
 
     private val _config = MutableStateFlow(McpServerConfig().copy(port = loadSavedPort()))
     val config: StateFlow<McpServerConfig> = _config.asStateFlow()
@@ -80,6 +95,9 @@ class McpServerManager(
     /** 统计轮询任务：运行期间每秒从 Server 同步统计与客户端列表到 StateFlow */
     private var statsJob: Job? = null
 
+    /** 看门狗任务：周期校验 Server 是否仍在运行，异常则自愈重启（P0 新增） */
+    private var watchdogJob: Job? = null
+
     /** 读取本 App 版本名（供 serverInfo.version 使用；失败回退 unknown） */
     private fun appVersionName(): String = try {
         @Suppress("DEPRECATION")
@@ -91,6 +109,8 @@ class McpServerManager(
     /** 启动 Server（端口检测等阻塞操作切换到 IO 线程，避免 UI 主线程调用时卡顿） */
     suspend fun start(): Boolean = lifecycleMutex.withLock {
         desiredRunning = true
+        persistDesiredRunning(true)
+        startWatchdog()
         startLocked()
     }
 
@@ -139,6 +159,9 @@ class McpServerManager(
     /** 停止 Server（Netty 关闭为阻塞操作，切换到 IO 线程执行，避免 UI 主线程调用时卡顿） */
     suspend fun stop(): Boolean = lifecycleMutex.withLock {
         desiredRunning = false
+        persistDesiredRunning(false)
+        watchdogJob?.cancel()
+        watchdogJob = null
         restartJob?.cancel()
         restartJob = null
         stopLocked()
@@ -168,6 +191,25 @@ class McpServerManager(
     suspend fun restart(): Boolean = lifecycleMutex.withLock {
         stopLocked()
         startLocked()
+    }
+
+    /**
+     * 看门狗：每 [WATCHDOG_INTERVAL_MS] 巡检一次，只要"期望运行"为真而实际
+     * 状态不是 RUNNING（前台服务被系统回收 / Ktor 内部异常退出 / 端口被抢占），
+     * 就自动重启一次。这是"开着开着中断"的核心兜底。
+     * 幂等：已在运行时不会重复启动。
+     */
+    private fun startWatchdog() {
+        if (watchdogJob?.isActive == true) return
+        watchdogJob = scope.launch {
+            while (isActive) {
+                delay(WATCHDOG_INTERVAL_MS)
+                if (!desiredRunning) continue
+                if (_serverState.value == McpServerState.RUNNING) continue
+                logger.i(LogCategory.MCP, "Watchdog: 检测到 Server 未运行，尝试自愈重启")
+                runCatching { lifecycleMutex.withLock { startLocked() } }
+            }
+        }
     }
 
     /**
@@ -322,5 +364,11 @@ class McpServerManager(
 
     companion object {
         private const val KEY_PORT = "mcp_server_port"
+
+        /** "期望运行"意图持久化键（供前台服务 / 开机自启 / 看门狗读取） */
+        private const val KEY_DESIRED_RUNNING = "mcp_server_desired_running"
+
+        /** 看门狗巡检周期 */
+        private const val WATCHDOG_INTERVAL_MS = 30_000L
     }
 }

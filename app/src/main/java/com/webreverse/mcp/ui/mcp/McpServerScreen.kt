@@ -45,12 +45,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.webreverse.mcp.core.common.model.McpClient
 import com.webreverse.mcp.core.common.model.McpServerConfig
 import com.webreverse.mcp.di.AppContainer
+import com.webreverse.mcp.mcp.McpForegroundService
 import com.webreverse.mcp.mcp.server.McpServerState
 import kotlinx.coroutines.launch
 
@@ -66,6 +68,7 @@ fun McpServerScreen(container: AppContainer) {
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val clipboard = LocalClipboardManager.current
+    val context = LocalContext.current
 
     val serverState by container.mcpServerManager.serverState.collectAsState()
     val config by container.mcpServerManager.config.collectAsState()
@@ -190,9 +193,14 @@ fun McpServerScreen(container: AppContainer) {
                                         if (running) {
                                             // 阻塞的 Netty 关闭已在 Manager 内部切换到 IO 线程，主线程不再卡顿
                                             container.mcpServerManager.stop()
+                                            // P0：同步停掉前台服务（onDestroy 兜底会再关一次，幂等）
+                                            McpForegroundService.stop(context)
                                         } else {
                                             val ok = container.mcpServerManager.start()
-                                            if (!ok) {
+                                            if (ok) {
+                                                // P0：Server 起好后交给前台服务托管 —— 进程被系统回收也能自愈
+                                                McpForegroundService.start(context)
+                                            } else {
                                                 snackbarHostState.showSnackbar("启动失败：端口 ${config.port} 可能被占用")
                                             }
                                         }
@@ -209,7 +217,13 @@ fun McpServerScreen(container: AppContainer) {
                                 Text(if (running) "停止" else "启动")
                             }
                             OutlinedButton(
-                                onClick = { scope.launch { container.mcpServerManager.restart() } },
+                                onClick = {
+                                    scope.launch {
+                                        container.mcpServerManager.restart()
+                                        // P0：重启后确保前台服务仍托管着 Server
+                                        if (container.mcpServerManager.isRunning()) McpForegroundService.start(context)
+                                    }
+                                },
                                 enabled = running,
                             ) {
                                 Icon(
