@@ -185,6 +185,9 @@ class McpForegroundService : Service() {
         /** 拉起前台服务（会同时按"期望运行"意图决定是否启动 MCP Server） */
         fun start(context: Context) {
             val appCtx = context.applicationContext
+            // P1：确保 WorkManager 复活任务在册 —— 进程被强杀/系统回收后，
+            // 由系统调度拉起进程执行该任务，从而恢复 Server
+            runCatching { com.webreverse.mcp.keepalive.ServerReviveWorker.schedule(appCtx) }
             // P0-3：补 try/catch —— Android 12+ 后台启动前台服务受限时抛
             // ForegroundServiceStartNotAllowedException，不能让它直接崩进程
             try {

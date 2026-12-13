@@ -5,6 +5,7 @@ import com.webreverse.mcp.core.common.util.Redactor
 import com.webreverse.mcp.core.common.util.WorkDir
 import com.webreverse.mcp.core.logging.LogCategory
 import com.webreverse.mcp.di.AppContainer
+import com.webreverse.mcp.keepalive.ServerReviveWorker
 import com.webreverse.mcp.mcp.McpForegroundService
 import com.webreverse.mcp.mcp.tools.terminal.TerminalPaths
 import timber.log.Timber
@@ -19,6 +20,11 @@ import java.util.Date
  *    且容易被后续日志冲掉，"开着开着中断"往往查不到现场）
  *  - 进程重建后恢复：若 Server 处于"期望运行"态，拉起前台服务（配合 START_STICKY
  *    与 Watchdog，形成"进程被杀 → 自动恢复"的闭环）
+ *
+ * 【P1 增强】
+ *  - 注册 WorkManager 复活任务（[ServerReviveWorker]）：兜住"进程被强杀且用户
+ *    不回到 App"的场景 —— 该场景下系统不会重启 START_STICKY 服务，只能靠
+ *    WorkManager 由系统调度拉起进程。
  */
 class WebReverseApp : Application() {
 
@@ -44,10 +50,11 @@ class WebReverseApp : Application() {
         container = AppContainer(this)
         container.logger.i(LogCategory.APP, "WebReverseMCP 启动完成")
 
-        // P0：进程重建后自愈 —— 上次 Server 处于"期望运行"态则恢复前台服务
+        // P0/P1：进程重建后自愈 —— "期望运行"为真则恢复前台服务，并确保复活任务在册
         runCatching {
             if (container.mcpServerManager.shouldAutoRun()) {
                 McpForegroundService.start(this)
+                ServerReviveWorker.schedule(this)
             }
         }
     }
