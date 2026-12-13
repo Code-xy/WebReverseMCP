@@ -100,6 +100,9 @@ class McpServer(
     private companion object {
         /** HTTP 请求体最大字节数：防止 POST /mcp 成为内存 DoS 入口 */
         const val MAX_REQUEST_BYTES = 8 * 1024 * 1024
+
+        /** SSE 空闲心跳间隔：无事件时发注释行保活，避免中间层按空闲断开 */
+        const val SSE_KEEPALIVE_MS = 20_000L
         /** 暴露给 MCP 客户端的通用错误文案：不携带内部文件路径 / 命令 / 类名 / 网络地址 */
         const val INTERNAL_ERROR_MSG = "Internal server error"
 
@@ -164,6 +167,16 @@ class McpServer(
 
     /** P0-1 安全守卫：HTTP 入口 Token 认证 + 速率限制 + IP 白名单 */
     private val authGuard by lazy { AuthGuard(tokenManager, config) }
+
+    /**
+     * SSE 事件负载：只暴露事件类型与时间戳（轻量，不含页面内容），
+     * 既避免依赖完整的事件序列化器，也避免把页面数据推给未授权订阅者。
+     */
+    private fun ssePayload(event: com.webreverse.mcp.core.common.event.Event): String =
+        buildJsonObject {
+            put("type", event::class.simpleName ?: "Event")
+            put("timestamp", event.timestamp)
+        }.toString()
 
     /** P0-6 网络持久化桥：把 EventBus 网络事件写入 Room */
     private var networkPersistence: NetworkPersistenceBridge? = null
@@ -278,9 +291,43 @@ class McpServer(
                     // MCP Streamable HTTP：唯一对外传输入口。
                     // HTTP 是固定能力，不再暴露 Transport 开关，也不注册 WS/SSE 端点。
                     post("/mcp") { handleJsonRpc(call) }
-                    // 当前实现不提供服务端主动推送流，GET 按 Streamable HTTP 语义返回 405。
+                    // GET /mcp：按 MCP Streamable HTTP 规范承载服务端→客户端推送流（SSE）。
+                    // 仅当客户端显式 Accept: text/event-stream 时才建立流；其余情况保持 405，
+                    // 对既有客户端（只 POST）完全兼容。
                     get("/mcp") {
-                        call.respond(HttpStatusCode.MethodNotAllowed)
+                        val accept = call.request.headers[HttpHeaders.Accept].orEmpty()
+                        if (!accept.contains("text/event-stream", ignoreCase = true)) {
+                            call.respond(HttpStatusCode.MethodNotAllowed)
+                            return@get
+                        }
+                        if (!call.authorize("sse")) return@get
+                        call.respondTextWriter(ContentType.Text.EventStream) {
+                            write(": connected\n\n")
+                            flush()
+                            coroutineScope {
+                                val channel = kotlinx.coroutines.channels.Channel<String>(
+                                    kotlinx.coroutines.channels.Channel.BUFFERED,
+                                )
+                                // 把 EventBus 的事件泵入 channel，主循环负责写流 + 心跳
+                                val pump = launch {
+                                    eventBus.events.collect { ev -> channel.send(ssePayload(ev)) }
+                                }
+                                try {
+                                    while (true) {
+                                        val msg = withTimeoutOrNull(SSE_KEEPALIVE_MS) { channel.receive() }
+                                        if (msg == null) {
+                                            // 空闲心跳：注释行，避免中间层按空闲断开
+                                            write(": ping\n\n")
+                                        } else {
+                                            write("event: message\ndata: $msg\n\n")
+                                        }
+                                        flush()
+                                    }
+                                } finally {
+                                    pump.cancel()
+                                }
+                            }
+                        }
                     }
 
                     // Health check

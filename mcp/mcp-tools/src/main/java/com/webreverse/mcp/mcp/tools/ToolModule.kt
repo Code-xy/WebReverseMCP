@@ -65,6 +65,10 @@ object ToolModule {
         registry.registerAll(InvestigationTools.all(deps))
         // 逆向能力发现 + 复合工具（reverse.capabilities/tools/toolbox + network.inspect）
         registry.registerAll(ReverseDiscoveryTools.all(deps))
+        // WAF/反爬/风控指纹识别（re.detect_waf / re.waf_vendors）
+        registry.registerAll(WafFingerprintTools.all(deps))
+        // protobuf / gRPC-Web 免 schema 解码（network.decode_proto）
+        registry.registerAll(ProtoDecodeTools.all(deps))
         registry.registerAll(FileTools.all(deps))
         registry.registerAll(McpTools.all(deps))
         registry.registerAll(SystemTools.all(deps))
