@@ -69,6 +69,14 @@ object ToolModule {
         registry.registerAll(WafFingerprintTools.all(deps))
         // protobuf / gRPC-Web 免 schema 解码（network.decode_proto）
         registry.registerAll(ProtoDecodeTools.all(deps))
+        // WebSocket 协议结构推断（network.ws_infer）
+        registry.registerAll(WsInferenceTools.all(deps))
+        // 抓包导出 OpenAPI / Postman（network.export_openapi / network.export_postman）
+        registry.registerAll(ApiExportTools.all(deps))
+        // obfuscator.io 专用反混淆（js.deobfuscate_obfuscatorio）
+        registry.registerAll(ObfuscatorIoDeobfTools.all(deps))
+        // APK/ZIP → 内嵌 H5 资源提取（file.extract_h5_assets）
+        registry.registerAll(ApkH5ExtractTools.all(deps))
         registry.registerAll(FileTools.all(deps))
         registry.registerAll(McpTools.all(deps))
         registry.registerAll(SystemTools.all(deps))

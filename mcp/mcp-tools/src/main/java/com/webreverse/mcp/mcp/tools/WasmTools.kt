@@ -7,6 +7,7 @@ import com.webreverse.mcp.core.common.util.WorkDir
 import com.webreverse.mcp.core.mcp.McpTool
 import com.webreverse.mcp.core.mcp.McpToolResult
 import com.webreverse.mcp.core.mcp.ToolCategory
+import com.webreverse.mcp.javascript.analysis.StructuredWasmDecompiler
 import com.webreverse.mcp.javascript.analysis.WasmAnalyzer
 import com.webreverse.mcp.javascript.analysis.WasmCfgAnalyzer
 import com.webreverse.mcp.javascript.analysis.WasmDisassembler
@@ -75,6 +76,61 @@ object WasmTools {
     fun all(deps: ToolDependencies): List<McpTool> {
         val f = ToolFactory(deps)
         return listOf(
+            f.tool(
+                "wasm.decompile",
+                "把 WASM 函数反编译成 C 风格伪代码（结构化 if/else、loop/while、return、局部变量声明）。" +
+                    "这是 WasmStructuredDecompiler 的对外入口 —— 原实现只暴露了 WAT 反汇编与结构化分析，" +
+                    "伪代码能力从未接进 MCP。按 exportName 或 funcIndex 指定目标；支持 path 文件模式" +
+                    "（模块被 GC / 页面跳转后仍可分析）。",
+                ToolCategory.REVERSE,
+                PermissionScope.READ_PAGE, RiskLevel.LOW,
+                inputSchema = Schemas.objectSchema(
+                    "index" to Schemas.intSchema("模块序号（来自 wasm.list_modules，默认 0）"),
+                    "path" to Schemas.strSchema("本地 .wasm 文件相对路径（与 index 二选一且优先）"),
+                    "exportName" to Schemas.strSchema("导出函数名（与 funcIndex 二选一，优先）"),
+                    "funcIndex" to Schemas.intSchema("函数索引（默认 0）"),
+                    "maxBytes" to Schemas.intSchema("最多拉取字节数（默认 8388608=8MB）"),
+                ),
+                capabilities = "wasm,decompile,pseudocode",
+                cost = 3,
+                reliability = 85,
+            ) { args ->
+                val index = ToolArgs.int(args, "index", 0)
+                val path = ToolArgs.str(args, "path")
+                val exportName = ToolArgs.str(args, "exportName")
+                val funcIndex = ToolArgs.int(args, "funcIndex", 0)
+                val maxBytes = ToolArgs.int(args, "maxBytes", 8_388_608)
+                val (wasmBytes, totalSize, source) = when (val fileBytes = loadFromPath(deps, path)) {
+                    null -> {
+                        val session = deps.activeSession()
+                        val p = pullModuleBytes(session, index, maxBytes)
+                            ?: return@tool McpToolResult.error("MODULE_NOT_FOUND", pullError ?: "模块序号无效或无字节码")
+                        Triple(p.bytes, p.totalSize, "page[$index]")
+                    }
+                    else -> Triple(fileBytes, fileBytes.size, "file[$path]")
+                }
+                val decompiler = StructuredWasmDecompiler()
+                val r = if (exportName.isNotBlank()) {
+                    decompiler.decompileExport(wasmBytes, exportName)
+                } else {
+                    decompiler.decompile(wasmBytes, funcIndex)
+                }
+                if (!r.ok) {
+                    return@tool McpToolResult.error("DECOMPILE_FAILED", r.error)
+                }
+                McpToolResult.json(
+                    buildJsonObject {
+                        put("source", source)
+                        put("moduleBytes", totalSize)
+                        put("funcName", r.funcName)
+                        put("funcIndex", r.funcIndex)
+                        put("signature", r.signature)
+                        put("locals", r.locals)
+                        put("instructionCount", r.instructionCount)
+                        put("pseudocode", r.text)
+                    },
+                )
+            },
             f.tool(
                 "wasm.list_modules", "列出页面采集到的 WASM 模块（体积/来源URL/imports/exports；由 document_start 早期 Hook 自动捕获，含导出函数调用观测）", ToolCategory.REVERSE,
                 PermissionScope.READ_PAGE, RiskLevel.LOW,
