@@ -1,0 +1,845 @@
+Downloading https://mirrors.cloud.tencent.com/gradle/gradle-8.11.1-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 8.11.1!
+
+Here are the highlights of this release:
+ - Parallel load and store for Configuration Cache
+ - Java compilation errors at the end of the build output
+ - Consolidated report for warnings and deprecations
+
+For more details see https://docs.gradle.org/8.11.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDebugBuildConfig
+> Task :browser:browser-bookmarks:preBuild UP-TO-DATE
+> Task :browser:browser-bookmarks:preDebugBuild UP-TO-DATE
+> Task :browser:browser-engine:preBuild UP-TO-DATE
+> Task :browser:browser-engine:preDebugBuild UP-TO-DATE
+> Task :browser:browser-bookmarks:writeDebugAarMetadata
+> Task :browser:browser-history:preBuild UP-TO-DATE
+> Task :browser:browser-history:preDebugBuild UP-TO-DATE
+> Task :browser:browser-engine:writeDebugAarMetadata
+> Task :browser:browser-tabs:preBuild UP-TO-DATE
+> Task :browser:browser-history:writeDebugAarMetadata
+> Task :browser:browser-tabs:preDebugBuild UP-TO-DATE
+> Task :browser:browser-tabs:writeDebugAarMetadata
+> Task :browser:browser-ui:preBuild UP-TO-DATE
+> Task :browser:browser-ui:preDebugBuild UP-TO-DATE
+> Task :core:core-common:preBuild UP-TO-DATE
+> Task :core:core-common:preDebugBuild UP-TO-DATE
+> Task :browser:browser-ui:writeDebugAarMetadata
+> Task :core:core-database:preBuild UP-TO-DATE
+> Task :core:core-database:preDebugBuild UP-TO-DATE
+> Task :core:core-common:writeDebugAarMetadata
+> Task :core:core-logging:preBuild UP-TO-DATE
+> Task :core:core-logging:preDebugBuild UP-TO-DATE
+> Task :core:core-database:writeDebugAarMetadata
+> Task :core:core-mcp:preBuild UP-TO-DATE
+> Task :core:core-logging:writeDebugAarMetadata
+> Task :core:core-mcp:preDebugBuild UP-TO-DATE
+> Task :core:core-network:preBuild UP-TO-DATE
+> Task :core:core-mcp:writeDebugAarMetadata
+> Task :core:core-network:preDebugBuild UP-TO-DATE
+> Task :core:core-security:preBuild UP-TO-DATE
+> Task :core:core-network:writeDebugAarMetadata
+> Task :core:core-security:preDebugBuild UP-TO-DATE
+> Task :core:core-security:writeDebugAarMetadata
+> Task :core:core-ui:preBuild UP-TO-DATE
+> Task :core:core-ui:preDebugBuild UP-TO-DATE
+> Task :devtools:devtools-console:preBuild UP-TO-DATE
+> Task :devtools:devtools-console:preDebugBuild UP-TO-DATE
+> Task :core:core-ui:writeDebugAarMetadata
+> Task :devtools:devtools-debugger:preBuild UP-TO-DATE
+> Task :devtools:devtools-console:writeDebugAarMetadata
+> Task :devtools:devtools-debugger:preDebugBuild UP-TO-DATE
+> Task :devtools:devtools-debugger:writeDebugAarMetadata
+> Task :devtools:devtools-dom:preBuild UP-TO-DATE
+> Task :devtools:devtools-dom:preDebugBuild UP-TO-DATE
+> Task :devtools:devtools-network:preBuild UP-TO-DATE
+> Task :devtools:devtools-network:preDebugBuild UP-TO-DATE
+> Task :devtools:devtools-dom:writeDebugAarMetadata
+> Task :devtools:devtools-performance:preBuild UP-TO-DATE
+> Task :devtools:devtools-performance:preDebugBuild UP-TO-DATE
+> Task :devtools:devtools-network:writeDebugAarMetadata
+> Task :devtools:devtools-protocol:preBuild UP-TO-DATE
+> Task :devtools:devtools-performance:writeDebugAarMetadata
+> Task :devtools:devtools-protocol:preDebugBuild UP-TO-DATE
+> Task :devtools:devtools-storage:preBuild UP-TO-DATE
+> Task :devtools:devtools-storage:preDebugBuild UP-TO-DATE
+> Task :devtools:devtools-protocol:writeDebugAarMetadata
+> Task :hook:hook-engine:preBuild UP-TO-DATE
+> Task :devtools:devtools-storage:writeDebugAarMetadata
+> Task :hook:hook-engine:preDebugBuild UP-TO-DATE
+> Task :javascript:js-analysis:preBuild UP-TO-DATE
+> Task :hook:hook-engine:writeDebugAarMetadata
+> Task :javascript:js-analysis:preDebugBuild UP-TO-DATE
+> Task :javascript:js-parser:preBuild UP-TO-DATE
+> Task :javascript:js-analysis:writeDebugAarMetadata
+> Task :javascript:js-parser:preDebugBuild UP-TO-DATE
+> Task :javascript:js-runtime:preBuild UP-TO-DATE
+> Task :javascript:js-runtime:preDebugBuild UP-TO-DATE
+> Task :javascript:js-parser:writeDebugAarMetadata
+> Task :javascript:js-runtime:writeDebugAarMetadata
+> Task :mcp:mcp-prompts:preBuild UP-TO-DATE
+> Task :mcp:mcp-prompts:preDebugBuild UP-TO-DATE
+> Task :mcp:mcp-resources:preBuild UP-TO-DATE
+> Task :mcp:mcp-prompts:writeDebugAarMetadata
+> Task :mcp:mcp-resources:preDebugBuild UP-TO-DATE
+> Task :mcp:mcp-server:preBuild UP-TO-DATE
+> Task :mcp:mcp-server:preDebugBuild UP-TO-DATE
+> Task :mcp:mcp-resources:writeDebugAarMetadata
+> Task :mcp:mcp-tools:preBuild UP-TO-DATE
+> Task :mcp:mcp-tools:preDebugBuild UP-TO-DATE
+> Task :mcp:mcp-server:writeDebugAarMetadata
+> Task :workspace:workspace-core:preBuild UP-TO-DATE
+> Task :workspace:workspace-core:preDebugBuild UP-TO-DATE
+> Task :mcp:mcp-tools:writeDebugAarMetadata
+> Task :workspace:workspace-ui:preBuild UP-TO-DATE
+> Task :workspace:workspace-core:writeDebugAarMetadata
+> Task :workspace:workspace-ui:preDebugBuild UP-TO-DATE
+> Task :workspace:workspace-ui:writeDebugAarMetadata
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :browser:browser-bookmarks:generateDebugResValues FROM-CACHE
+> Task :browser:browser-bookmarks:generateDebugResources
+> Task :browser:browser-bookmarks:packageDebugResources
+> Task :browser:browser-engine:generateDebugResValues FROM-CACHE
+> Task :browser:browser-engine:generateDebugResources FROM-CACHE
+> Task :browser:browser-engine:packageDebugResources
+> Task :browser:browser-history:generateDebugResValues FROM-CACHE
+> Task :browser:browser-history:generateDebugResources FROM-CACHE
+> Task :browser:browser-history:packageDebugResources
+> Task :browser:browser-tabs:generateDebugResValues FROM-CACHE
+> Task :browser:browser-tabs:generateDebugResources FROM-CACHE
+> Task :browser:browser-tabs:packageDebugResources
+> Task :browser:browser-ui:generateDebugResValues FROM-CACHE
+> Task :browser:browser-ui:generateDebugResources FROM-CACHE
+> Task :browser:browser-ui:packageDebugResources
+> Task :core:core-common:generateDebugResValues FROM-CACHE
+> Task :core:core-common:generateDebugResources FROM-CACHE
+> Task :core:core-common:packageDebugResources
+> Task :core:core-database:generateDebugResValues FROM-CACHE
+> Task :core:core-database:generateDebugResources FROM-CACHE
+> Task :core:core-database:packageDebugResources
+> Task :core:core-logging:generateDebugResValues FROM-CACHE
+> Task :core:core-logging:generateDebugResources FROM-CACHE
+> Task :core:core-logging:packageDebugResources
+> Task :core:core-mcp:generateDebugResValues FROM-CACHE
+> Task :core:core-mcp:generateDebugResources FROM-CACHE
+> Task :core:core-mcp:packageDebugResources
+> Task :core:core-network:generateDebugResValues FROM-CACHE
+> Task :core:core-network:generateDebugResources FROM-CACHE
+> Task :core:core-network:packageDebugResources
+> Task :core:core-security:generateDebugResValues FROM-CACHE
+> Task :core:core-security:generateDebugResources FROM-CACHE
+> Task :core:core-security:packageDebugResources
+> Task :core:core-ui:generateDebugResValues FROM-CACHE
+> Task :core:core-ui:generateDebugResources FROM-CACHE
+> Task :core:core-ui:packageDebugResources
+> Task :devtools:devtools-console:generateDebugResValues FROM-CACHE
+> Task :devtools:devtools-console:generateDebugResources FROM-CACHE
+> Task :devtools:devtools-console:packageDebugResources
+> Task :devtools:devtools-debugger:generateDebugResValues FROM-CACHE
+> Task :devtools:devtools-debugger:generateDebugResources FROM-CACHE
+> Task :devtools:devtools-debugger:packageDebugResources
+> Task :devtools:devtools-dom:generateDebugResValues FROM-CACHE
+> Task :devtools:devtools-dom:generateDebugResources FROM-CACHE
+> Task :devtools:devtools-dom:packageDebugResources
+> Task :devtools:devtools-network:generateDebugResValues FROM-CACHE
+> Task :devtools:devtools-network:generateDebugResources FROM-CACHE
+> Task :devtools:devtools-network:packageDebugResources
+> Task :devtools:devtools-performance:generateDebugResValues FROM-CACHE
+> Task :devtools:devtools-performance:generateDebugResources FROM-CACHE
+> Task :devtools:devtools-performance:packageDebugResources
+> Task :devtools:devtools-protocol:generateDebugResValues FROM-CACHE
+> Task :devtools:devtools-protocol:generateDebugResources FROM-CACHE
+> Task :devtools:devtools-protocol:packageDebugResources
+> Task :devtools:devtools-storage:generateDebugResValues FROM-CACHE
+> Task :devtools:devtools-storage:generateDebugResources FROM-CACHE
+> Task :devtools:devtools-storage:packageDebugResources
+> Task :hook:hook-engine:generateDebugResValues FROM-CACHE
+> Task :hook:hook-engine:generateDebugResources FROM-CACHE
+> Task :hook:hook-engine:packageDebugResources
+> Task :javascript:js-analysis:generateDebugResValues FROM-CACHE
+> Task :javascript:js-analysis:generateDebugResources FROM-CACHE
+> Task :javascript:js-analysis:packageDebugResources
+> Task :javascript:js-parser:generateDebugResValues FROM-CACHE
+> Task :javascript:js-parser:generateDebugResources FROM-CACHE
+> Task :javascript:js-parser:packageDebugResources
+> Task :javascript:js-runtime:generateDebugResValues FROM-CACHE
+> Task :javascript:js-runtime:generateDebugResources FROM-CACHE
+> Task :javascript:js-runtime:packageDebugResources
+> Task :mcp:mcp-prompts:generateDebugResValues FROM-CACHE
+> Task :mcp:mcp-prompts:generateDebugResources FROM-CACHE
+> Task :mcp:mcp-prompts:packageDebugResources
+> Task :mcp:mcp-resources:generateDebugResValues FROM-CACHE
+> Task :mcp:mcp-resources:generateDebugResources FROM-CACHE
+> Task :mcp:mcp-resources:packageDebugResources
+> Task :mcp:mcp-server:generateDebugResValues FROM-CACHE
+> Task :mcp:mcp-server:generateDebugResources FROM-CACHE
+> Task :mcp:mcp-server:packageDebugResources
+> Task :mcp:mcp-tools:generateDebugResValues FROM-CACHE
+> Task :mcp:mcp-tools:generateDebugResources FROM-CACHE
+> Task :mcp:mcp-tools:packageDebugResources
+> Task :workspace:workspace-core:generateDebugResValues FROM-CACHE
+> Task :workspace:workspace-core:generateDebugResources FROM-CACHE
+> Task :workspace:workspace-core:packageDebugResources
+> Task :workspace:workspace-ui:generateDebugResValues FROM-CACHE
+> Task :workspace:workspace-ui:generateDebugResources FROM-CACHE
+> Task :workspace:workspace-ui:packageDebugResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :browser:browser-bookmarks:extractDeepLinksDebug FROM-CACHE
+> Task :app:parseDebugLocalResources
+> Task :browser:browser-engine:extractDeepLinksDebug FROM-CACHE
+> Task :browser:browser-engine:processDebugManifest
+> Task :browser:browser-bookmarks:processDebugManifest
+> Task :browser:browser-history:extractDeepLinksDebug FROM-CACHE
+> Task :browser:browser-tabs:extractDeepLinksDebug FROM-CACHE
+> Task :browser:browser-history:processDebugManifest
+> Task :browser:browser-ui:extractDeepLinksDebug FROM-CACHE
+> Task :browser:browser-tabs:processDebugManifest
+> Task :core:core-common:extractDeepLinksDebug FROM-CACHE
+> Task :browser:browser-ui:processDebugManifest
+> Task :core:core-database:extractDeepLinksDebug FROM-CACHE
+> Task :core:core-common:processDebugManifest
+> Task :core:core-logging:extractDeepLinksDebug FROM-CACHE
+> Task :core:core-database:processDebugManifest
+> Task :core:core-mcp:extractDeepLinksDebug FROM-CACHE
+> Task :core:core-logging:processDebugManifest
+> Task :core:core-network:extractDeepLinksDebug FROM-CACHE
+> Task :core:core-mcp:processDebugManifest
+> Task :core:core-security:extractDeepLinksDebug FROM-CACHE
+> Task :core:core-network:processDebugManifest
+> Task :core:core-ui:extractDeepLinksDebug FROM-CACHE
+> Task :core:core-security:processDebugManifest
+> Task :devtools:devtools-console:extractDeepLinksDebug FROM-CACHE
+> Task :core:core-ui:processDebugManifest
+> Task :devtools:devtools-debugger:extractDeepLinksDebug FROM-CACHE
+> Task :devtools:devtools-console:processDebugManifest
+> Task :devtools:devtools-dom:extractDeepLinksDebug FROM-CACHE
+> Task :devtools:devtools-debugger:processDebugManifest
+> Task :devtools:devtools-network:extractDeepLinksDebug FROM-CACHE
+> Task :devtools:devtools-dom:processDebugManifest
+> Task :devtools:devtools-performance:extractDeepLinksDebug FROM-CACHE
+> Task :devtools:devtools-network:processDebugManifest
+> Task :devtools:devtools-protocol:extractDeepLinksDebug FROM-CACHE
+> Task :devtools:devtools-performance:processDebugManifest
+> Task :devtools:devtools-storage:extractDeepLinksDebug FROM-CACHE
+> Task :devtools:devtools-protocol:processDebugManifest
+> Task :hook:hook-engine:extractDeepLinksDebug FROM-CACHE
+> Task :devtools:devtools-storage:processDebugManifest
+> Task :javascript:js-analysis:extractDeepLinksDebug FROM-CACHE
+> Task :hook:hook-engine:processDebugManifest
+> Task :javascript:js-parser:extractDeepLinksDebug FROM-CACHE
+> Task :javascript:js-analysis:processDebugManifest
+> Task :javascript:js-runtime:extractDeepLinksDebug FROM-CACHE
+> Task :javascript:js-parser:processDebugManifest
+> Task :mcp:mcp-prompts:extractDeepLinksDebug FROM-CACHE
+> Task :javascript:js-runtime:processDebugManifest
+> Task :mcp:mcp-resources:extractDeepLinksDebug FROM-CACHE
+> Task :mcp:mcp-prompts:processDebugManifest
+> Task :mcp:mcp-server:extractDeepLinksDebug FROM-CACHE
+> Task :mcp:mcp-resources:processDebugManifest
+> Task :mcp:mcp-tools:extractDeepLinksDebug FROM-CACHE
+> Task :mcp:mcp-server:processDebugManifest
+> Task :workspace:workspace-core:extractDeepLinksDebug FROM-CACHE
+> Task :mcp:mcp-tools:processDebugManifest
+> Task :workspace:workspace-ui:extractDeepLinksDebug FROM-CACHE
+> Task :workspace:workspace-core:processDebugManifest
+> Task :workspace:workspace-ui:processDebugManifest
+> Task :browser:browser-bookmarks:compileDebugLibraryResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :browser:browser-engine:compileDebugLibraryResources FROM-CACHE
+> Task :browser:browser-bookmarks:parseDebugLocalResources
+> Task :browser:browser-engine:parseDebugLocalResources FROM-CACHE
+> Task :browser:browser-engine:generateDebugRFile
+> Task :browser:browser-bookmarks:generateDebugRFile
+> Task :browser:browser-history:compileDebugLibraryResources FROM-CACHE
+> Task :browser:browser-history:parseDebugLocalResources FROM-CACHE
+> Task :browser:browser-tabs:compileDebugLibraryResources FROM-CACHE
+> Task :browser:browser-tabs:parseDebugLocalResources FROM-CACHE
+> Task :browser:browser-history:generateDebugRFile
+> Task :browser:browser-ui:compileDebugLibraryResources FROM-CACHE
+> Task :browser:browser-tabs:generateDebugRFile
+> Task :browser:browser-ui:parseDebugLocalResources FROM-CACHE
+> Task :core:core-common:compileDebugLibraryResources FROM-CACHE
+> Task :core:core-common:parseDebugLocalResources FROM-CACHE
+> Task :browser:browser-ui:generateDebugRFile
+> Task :core:core-database:compileDebugLibraryResources FROM-CACHE
+> Task :core:core-common:generateDebugRFile
+> Task :core:core-database:parseDebugLocalResources FROM-CACHE
+> Task :core:core-logging:compileDebugLibraryResources FROM-CACHE
+> Task :core:core-database:generateDebugRFile
+> Task :core:core-logging:parseDebugLocalResources FROM-CACHE
+> Task :core:core-mcp:compileDebugLibraryResources FROM-CACHE
+> Task :core:core-mcp:parseDebugLocalResources FROM-CACHE
+> Task :core:core-logging:generateDebugRFile
+> Task :core:core-network:compileDebugLibraryResources FROM-CACHE
+> Task :core:core-mcp:generateDebugRFile
+> Task :core:core-network:parseDebugLocalResources FROM-CACHE
+> Task :core:core-security:compileDebugLibraryResources FROM-CACHE
+> Task :core:core-security:parseDebugLocalResources FROM-CACHE
+> Task :core:core-network:generateDebugRFile
+> Task :core:core-ui:compileDebugLibraryResources FROM-CACHE
+> Task :core:core-ui:parseDebugLocalResources FROM-CACHE
+> Task :core:core-security:generateDebugRFile
+> Task :devtools:devtools-console:compileDebugLibraryResources FROM-CACHE
+> Task :core:core-ui:generateDebugRFile
+> Task :devtools:devtools-console:parseDebugLocalResources FROM-CACHE
+> Task :devtools:devtools-debugger:compileDebugLibraryResources FROM-CACHE
+> Task :devtools:devtools-debugger:parseDebugLocalResources FROM-CACHE
+> Task :devtools:devtools-console:generateDebugRFile
+> Task :devtools:devtools-dom:compileDebugLibraryResources FROM-CACHE
+> Task :devtools:devtools-debugger:generateDebugRFile
+> Task :devtools:devtools-dom:parseDebugLocalResources FROM-CACHE
+> Task :devtools:devtools-network:compileDebugLibraryResources FROM-CACHE
+> Task :devtools:devtools-dom:generateDebugRFile
+> Task :devtools:devtools-network:parseDebugLocalResources FROM-CACHE
+> Task :devtools:devtools-performance:compileDebugLibraryResources FROM-CACHE
+> Task :devtools:devtools-network:generateDebugRFile
+> Task :devtools:devtools-performance:parseDebugLocalResources FROM-CACHE
+> Task :devtools:devtools-protocol:compileDebugLibraryResources FROM-CACHE
+> Task :devtools:devtools-performance:generateDebugRFile
+> Task :devtools:devtools-protocol:parseDebugLocalResources FROM-CACHE
+> Task :devtools:devtools-storage:compileDebugLibraryResources FROM-CACHE
+> Task :devtools:devtools-protocol:generateDebugRFile
+> Task :devtools:devtools-storage:parseDebugLocalResources FROM-CACHE
+> Task :hook:hook-engine:compileDebugLibraryResources FROM-CACHE
+> Task :hook:hook-engine:parseDebugLocalResources FROM-CACHE
+> Task :devtools:devtools-storage:generateDebugRFile
+> Task :javascript:js-analysis:compileDebugLibraryResources FROM-CACHE
+> Task :hook:hook-engine:generateDebugRFile
+> Task :javascript:js-analysis:parseDebugLocalResources FROM-CACHE
+> Task :javascript:js-parser:compileDebugLibraryResources FROM-CACHE
+> Task :javascript:js-analysis:generateDebugRFile
+> Task :javascript:js-parser:parseDebugLocalResources FROM-CACHE
+> Task :javascript:js-runtime:compileDebugLibraryResources FROM-CACHE
+> Task :javascript:js-parser:generateDebugRFile
+> Task :javascript:js-runtime:parseDebugLocalResources FROM-CACHE
+> Task :mcp:mcp-prompts:compileDebugLibraryResources FROM-CACHE
+> Task :javascript:js-runtime:generateDebugRFile
+> Task :mcp:mcp-prompts:parseDebugLocalResources FROM-CACHE
+> Task :mcp:mcp-resources:compileDebugLibraryResources FROM-CACHE
+> Task :mcp:mcp-resources:parseDebugLocalResources FROM-CACHE
+> Task :mcp:mcp-prompts:generateDebugRFile
+> Task :mcp:mcp-server:compileDebugLibraryResources FROM-CACHE
+> Task :mcp:mcp-resources:generateDebugRFile
+> Task :mcp:mcp-server:parseDebugLocalResources FROM-CACHE
+> Task :mcp:mcp-tools:compileDebugLibraryResources FROM-CACHE
+> Task :mcp:mcp-tools:parseDebugLocalResources FROM-CACHE
+> Task :mcp:mcp-server:generateDebugRFile
+> Task :workspace:workspace-core:compileDebugLibraryResources FROM-CACHE
+> Task :mcp:mcp-tools:generateDebugRFile
+> Task :workspace:workspace-core:parseDebugLocalResources FROM-CACHE
+> Task :workspace:workspace-ui:compileDebugLibraryResources FROM-CACHE
+> Task :workspace:workspace-core:generateDebugRFile
+> Task :workspace:workspace-ui:parseDebugLocalResources FROM-CACHE
+> Task :browser:browser-bookmarks:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:core-common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :workspace:workspace-ui:generateDebugRFile
+> Task :app:processDebugResources
+> Task :core:core-common:javaPreCompileDebug
+> Task :core:core-database:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:core-database:javaPreCompileDebug
+> Task :browser:browser-bookmarks:javaPreCompileDebug FROM-CACHE
+> Task :browser:browser-engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:core-logging:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:core-logging:javaPreCompileDebug FROM-CACHE
+> Task :core:core-network:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:core-network:javaPreCompileDebug FROM-CACHE
+> Task :core:core-security:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:core-security:javaPreCompileDebug FROM-CACHE
+> Task :browser:browser-engine:javaPreCompileDebug FROM-CACHE
+> Task :browser:browser-history:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :browser:browser-history:javaPreCompileDebug FROM-CACHE
+> Task :browser:browser-tabs:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :browser:browser-tabs:javaPreCompileDebug FROM-CACHE
+> Task :browser:browser-ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:core-ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:core-ui:javaPreCompileDebug FROM-CACHE
+> Task :browser:browser-ui:javaPreCompileDebug FROM-CACHE
+> Task :core:core-mcp:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:core-mcp:javaPreCompileDebug FROM-CACHE
+> Task :devtools:devtools-console:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :devtools:devtools-console:javaPreCompileDebug FROM-CACHE
+> Task :devtools:devtools-debugger:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :devtools:devtools-protocol:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :devtools:devtools-protocol:javaPreCompileDebug FROM-CACHE
+> Task :javascript:js-analysis:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :javascript:js-parser:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :javascript:js-parser:javaPreCompileDebug FROM-CACHE
+> Task :javascript:js-analysis:javaPreCompileDebug FROM-CACHE
+> Task :devtools:devtools-debugger:javaPreCompileDebug FROM-CACHE
+> Task :devtools:devtools-dom:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :devtools:devtools-dom:javaPreCompileDebug FROM-CACHE
+> Task :devtools:devtools-network:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :devtools:devtools-network:javaPreCompileDebug FROM-CACHE
+> Task :devtools:devtools-performance:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :devtools:devtools-performance:javaPreCompileDebug FROM-CACHE
+> Task :devtools:devtools-storage:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :devtools:devtools-storage:javaPreCompileDebug FROM-CACHE
+> Task :hook:hook-engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :javascript:js-runtime:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :javascript:js-runtime:javaPreCompileDebug FROM-CACHE
+> Task :hook:hook-engine:javaPreCompileDebug FROM-CACHE
+> Task :mcp:mcp-prompts:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :mcp:mcp-prompts:javaPreCompileDebug FROM-CACHE
+> Task :mcp:mcp-resources:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :mcp:mcp-resources:javaPreCompileDebug FROM-CACHE
+> Task :mcp:mcp-server:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :mcp:mcp-tools:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :workspace:workspace-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :workspace:workspace-core:javaPreCompileDebug FROM-CACHE
+> Task :mcp:mcp-tools:javaPreCompileDebug FROM-CACHE
+> Task :mcp:mcp-server:javaPreCompileDebug FROM-CACHE
+> Task :workspace:workspace-ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :workspace:workspace-ui:javaPreCompileDebug FROM-CACHE
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :browser:browser-bookmarks:mergeDebugShaders
+> Task :browser:browser-bookmarks:compileDebugShaders NO-SOURCE
+> Task :browser:browser-bookmarks:generateDebugAssets UP-TO-DATE
+> Task :browser:browser-bookmarks:packageDebugAssets
+> Task :browser:browser-engine:mergeDebugShaders
+> Task :browser:browser-engine:compileDebugShaders NO-SOURCE
+> Task :browser:browser-engine:generateDebugAssets UP-TO-DATE
+> Task :browser:browser-engine:packageDebugAssets
+> Task :browser:browser-history:mergeDebugShaders
+> Task :browser:browser-history:compileDebugShaders NO-SOURCE
+> Task :browser:browser-history:generateDebugAssets UP-TO-DATE
+> Task :browser:browser-history:packageDebugAssets
+> Task :browser:browser-tabs:mergeDebugShaders
+> Task :browser:browser-tabs:compileDebugShaders NO-SOURCE
+> Task :browser:browser-tabs:generateDebugAssets UP-TO-DATE
+> Task :browser:browser-tabs:packageDebugAssets
+> Task :browser:browser-ui:mergeDebugShaders
+> Task :browser:browser-ui:compileDebugShaders NO-SOURCE
+> Task :browser:browser-ui:generateDebugAssets UP-TO-DATE
+> Task :browser:browser-ui:packageDebugAssets
+> Task :core:core-common:mergeDebugShaders
+> Task :core:core-common:compileDebugShaders NO-SOURCE
+> Task :core:core-common:generateDebugAssets UP-TO-DATE
+> Task :core:core-common:packageDebugAssets
+> Task :core:core-database:mergeDebugShaders
+> Task :core:core-database:compileDebugShaders NO-SOURCE
+> Task :core:core-database:generateDebugAssets UP-TO-DATE
+> Task :core:core-database:packageDebugAssets
+> Task :core:core-logging:mergeDebugShaders
+> Task :core:core-logging:compileDebugShaders NO-SOURCE
+> Task :core:core-logging:generateDebugAssets UP-TO-DATE
+> Task :core:core-logging:packageDebugAssets
+> Task :core:core-mcp:mergeDebugShaders
+> Task :core:core-mcp:compileDebugShaders NO-SOURCE
+> Task :core:core-mcp:generateDebugAssets UP-TO-DATE
+> Task :core:core-mcp:packageDebugAssets
+> Task :core:core-network:mergeDebugShaders
+> Task :core:core-network:compileDebugShaders NO-SOURCE
+> Task :core:core-network:generateDebugAssets UP-TO-DATE
+> Task :core:core-network:packageDebugAssets
+> Task :core:core-security:mergeDebugShaders
+> Task :core:core-security:compileDebugShaders NO-SOURCE
+> Task :core:core-security:generateDebugAssets UP-TO-DATE
+> Task :core:core-security:packageDebugAssets
+> Task :core:core-ui:mergeDebugShaders
+> Task :core:core-ui:compileDebugShaders NO-SOURCE
+> Task :core:core-ui:generateDebugAssets UP-TO-DATE
+> Task :core:core-ui:packageDebugAssets
+> Task :devtools:devtools-console:mergeDebugShaders
+> Task :devtools:devtools-console:compileDebugShaders NO-SOURCE
+> Task :devtools:devtools-console:generateDebugAssets UP-TO-DATE
+> Task :devtools:devtools-console:packageDebugAssets
+> Task :devtools:devtools-debugger:mergeDebugShaders
+> Task :devtools:devtools-debugger:compileDebugShaders NO-SOURCE
+> Task :devtools:devtools-debugger:generateDebugAssets UP-TO-DATE
+> Task :devtools:devtools-debugger:packageDebugAssets
+> Task :devtools:devtools-dom:mergeDebugShaders
+> Task :devtools:devtools-dom:compileDebugShaders NO-SOURCE
+> Task :devtools:devtools-dom:generateDebugAssets UP-TO-DATE
+> Task :devtools:devtools-dom:packageDebugAssets
+> Task :devtools:devtools-network:mergeDebugShaders
+> Task :devtools:devtools-network:compileDebugShaders NO-SOURCE
+> Task :devtools:devtools-network:generateDebugAssets UP-TO-DATE
+> Task :devtools:devtools-network:packageDebugAssets
+> Task :devtools:devtools-performance:mergeDebugShaders
+> Task :devtools:devtools-performance:compileDebugShaders NO-SOURCE
+> Task :devtools:devtools-performance:generateDebugAssets UP-TO-DATE
+> Task :devtools:devtools-performance:packageDebugAssets
+> Task :devtools:devtools-protocol:mergeDebugShaders
+> Task :devtools:devtools-protocol:compileDebugShaders NO-SOURCE
+> Task :devtools:devtools-protocol:generateDebugAssets UP-TO-DATE
+> Task :devtools:devtools-protocol:packageDebugAssets
+> Task :devtools:devtools-storage:mergeDebugShaders
+> Task :devtools:devtools-storage:compileDebugShaders NO-SOURCE
+> Task :devtools:devtools-storage:generateDebugAssets UP-TO-DATE
+> Task :devtools:devtools-storage:packageDebugAssets
+> Task :hook:hook-engine:mergeDebugShaders
+> Task :hook:hook-engine:compileDebugShaders NO-SOURCE
+> Task :hook:hook-engine:generateDebugAssets UP-TO-DATE
+> Task :hook:hook-engine:packageDebugAssets
+> Task :javascript:js-analysis:mergeDebugShaders
+> Task :javascript:js-analysis:compileDebugShaders NO-SOURCE
+> Task :javascript:js-analysis:generateDebugAssets UP-TO-DATE
+> Task :javascript:js-analysis:packageDebugAssets
+> Task :javascript:js-parser:mergeDebugShaders
+> Task :javascript:js-parser:compileDebugShaders NO-SOURCE
+> Task :javascript:js-parser:generateDebugAssets UP-TO-DATE
+> Task :javascript:js-parser:packageDebugAssets
+> Task :javascript:js-runtime:mergeDebugShaders
+> Task :javascript:js-runtime:compileDebugShaders NO-SOURCE
+> Task :javascript:js-runtime:generateDebugAssets UP-TO-DATE
+> Task :javascript:js-runtime:packageDebugAssets
+> Task :mcp:mcp-prompts:mergeDebugShaders
+> Task :mcp:mcp-prompts:compileDebugShaders NO-SOURCE
+> Task :mcp:mcp-prompts:generateDebugAssets UP-TO-DATE
+> Task :mcp:mcp-prompts:packageDebugAssets
+> Task :mcp:mcp-resources:mergeDebugShaders
+> Task :mcp:mcp-resources:compileDebugShaders NO-SOURCE
+> Task :mcp:mcp-resources:generateDebugAssets UP-TO-DATE
+> Task :mcp:mcp-resources:packageDebugAssets
+> Task :mcp:mcp-server:mergeDebugShaders
+> Task :mcp:mcp-server:compileDebugShaders NO-SOURCE
+> Task :mcp:mcp-server:generateDebugAssets UP-TO-DATE
+> Task :mcp:mcp-server:packageDebugAssets
+> Task :mcp:mcp-tools:mergeDebugShaders
+> Task :mcp:mcp-tools:compileDebugShaders NO-SOURCE
+> Task :mcp:mcp-tools:generateDebugAssets UP-TO-DATE
+> Task :mcp:mcp-tools:packageDebugAssets
+> Task :workspace:workspace-core:mergeDebugShaders
+> Task :workspace:workspace-core:compileDebugShaders NO-SOURCE
+> Task :workspace:workspace-core:generateDebugAssets UP-TO-DATE
+> Task :workspace:workspace-core:packageDebugAssets
+> Task :workspace:workspace-ui:mergeDebugShaders
+> Task :workspace:workspace-ui:compileDebugShaders NO-SOURCE
+> Task :workspace:workspace-ui:generateDebugAssets UP-TO-DATE
+> Task :workspace:workspace-ui:packageDebugAssets
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :core:core-common:compileDebugKotlin
+> Task :app:mergeExtDexDebug
+> Task :core:core-common:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:core-common:bundleLibCompileToJarDebug
+> Task :core:core-database:kspDebugKotlin
+> Task :core:core-logging:compileDebugKotlin
+> Task :core:core-logging:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:core-logging:bundleLibCompileToJarDebug
+> Task :core:core-network:compileDebugKotlin NO-SOURCE
+> Task :core:core-network:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:core-network:bundleLibCompileToJarDebug
+> Task :core:core-security:compileDebugKotlin
+> Task :core:core-security:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:core-security:bundleLibCompileToJarDebug
+> Task :core:core-ui:compileDebugKotlin NO-SOURCE
+> Task :core:core-database:compileDebugKotlin
+> Task :core:core-ui:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:core-database:compileDebugJavaWithJavac
+> Task :core:core-database:copyRoomSchemas NO-SOURCE
+> Task :core:core-ui:bundleLibCompileToJarDebug
+> Task :core:core-database:bundleLibCompileToJarDebug
+The Daemon will expire after the build after running out of JVM Metaspace.
+The project memory settings are likely not configured or are configured to an insufficient value.
+The daemon will restart for the next build, which may increase subsequent build times.
+These settings can be adjusted by setting 'org.gradle.jvmargs' in 'gradle.properties'.
+The currently configured max heap space is '1.3 GiB' and the configured max metaspace is '512 MiB'.
+For more information on how to set these values, please refer to https://docs.gradle.org/8.11.1/userguide/build_environment.html#sec:configuring_jvm_memory in the Gradle documentation.
+To disable this warning, set 'org.gradle.daemon.performance.disable-logging=true'.
+> Task :browser:browser-bookmarks:compileDebugKotlin
+> Task :browser:browser-bookmarks:compileDebugJavaWithJavac NO-SOURCE
+> Task :browser:browser-bookmarks:bundleLibCompileToJarDebug
+> Task :core:core-mcp:compileDebugKotlin
+> Task :browser:browser-history:compileDebugKotlin
+> Task :browser:browser-history:compileDebugJavaWithJavac NO-SOURCE
+> Task :browser:browser-history:bundleLibCompileToJarDebug
+> Task :core:core-mcp:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:core-mcp:bundleLibCompileToJarDebug
+
+> Task :browser:browser-engine:compileDebugKotlin
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/browser/browser-engine/src/main/java/com/webreverse/mcp/browser/engine/WebViewBrowserEngine.kt:82:18 'var databaseEnabled: Boolean' is deprecated. Deprecated in Java.
+
+> Task :browser:browser-engine:compileDebugJavaWithJavac NO-SOURCE
+> Task :browser:browser-engine:bundleLibCompileToJarDebug
+> Task :browser:browser-tabs:compileDebugKotlin
+> Task :browser:browser-tabs:compileDebugJavaWithJavac NO-SOURCE
+> Task :browser:browser-tabs:bundleLibCompileToJarDebug
+> Task :browser:browser-ui:compileDebugKotlin NO-SOURCE
+> Task :browser:browser-ui:compileDebugJavaWithJavac NO-SOURCE
+> Task :browser:browser-ui:bundleLibCompileToJarDebug
+> Task :devtools:devtools-protocol:compileDebugKotlin
+> Task :devtools:devtools-protocol:compileDebugJavaWithJavac NO-SOURCE
+> Task :devtools:devtools-protocol:bundleLibCompileToJarDebug
+> Task :devtools:devtools-console:compileDebugKotlin
+> Task :devtools:devtools-console:compileDebugJavaWithJavac NO-SOURCE
+> Task :devtools:devtools-console:bundleLibCompileToJarDebug
+> Task :devtools:devtools-dom:compileDebugKotlin
+> Task :devtools:devtools-dom:compileDebugJavaWithJavac NO-SOURCE
+> Task :devtools:devtools-dom:bundleLibCompileToJarDebug
+> Task :javascript:js-parser:compileDebugKotlin
+> Task :javascript:js-parser:compileDebugJavaWithJavac NO-SOURCE
+> Task :javascript:js-parser:bundleLibCompileToJarDebug
+> Task :devtools:devtools-network:compileDebugKotlin
+> Task :devtools:devtools-network:compileDebugJavaWithJavac NO-SOURCE
+> Task :devtools:devtools-network:bundleLibCompileToJarDebug
+> Task :devtools:devtools-performance:compileDebugKotlin
+> Task :devtools:devtools-performance:compileDebugJavaWithJavac NO-SOURCE
+> Task :devtools:devtools-performance:bundleLibCompileToJarDebug
+> Task :devtools:devtools-storage:compileDebugKotlin
+> Task :devtools:devtools-storage:compileDebugJavaWithJavac NO-SOURCE
+> Task :devtools:devtools-storage:bundleLibCompileToJarDebug
+> Task :javascript:js-analysis:compileDebugKotlin
+> Task :javascript:js-runtime:compileDebugKotlin
+> Task :javascript:js-runtime:compileDebugJavaWithJavac NO-SOURCE
+> Task :javascript:js-runtime:bundleLibCompileToJarDebug
+> Task :hook:hook-engine:compileDebugKotlin
+> Task :hook:hook-engine:compileDebugJavaWithJavac NO-SOURCE
+> Task :hook:hook-engine:bundleLibCompileToJarDebug
+> Task :mcp:mcp-prompts:compileDebugKotlin
+> Task :mcp:mcp-prompts:compileDebugJavaWithJavac NO-SOURCE
+> Task :mcp:mcp-prompts:bundleLibCompileToJarDebug
+> Task :mcp:mcp-resources:compileDebugKotlin
+> Task :mcp:mcp-resources:compileDebugJavaWithJavac NO-SOURCE
+> Task :mcp:mcp-resources:bundleLibCompileToJarDebug
+> Task :javascript:js-analysis:compileDebugJavaWithJavac NO-SOURCE
+> Task :javascript:js-analysis:bundleLibCompileToJarDebug
+> Task :workspace:workspace-core:compileDebugKotlin
+> Task :workspace:workspace-core:compileDebugJavaWithJavac NO-SOURCE
+> Task :workspace:workspace-core:bundleLibCompileToJarDebug
+> Task :workspace:workspace-ui:compileDebugKotlin NO-SOURCE
+> Task :workspace:workspace-ui:compileDebugJavaWithJavac NO-SOURCE
+> Task :workspace:workspace-ui:bundleLibCompileToJarDebug
+> Task :browser:browser-ui:bundleLibRuntimeToJarDebug
+> Task :browser:browser-tabs:bundleLibRuntimeToJarDebug
+> Task :devtools:devtools-network:bundleLibRuntimeToJarDebug
+> Task :devtools:devtools-console:bundleLibRuntimeToJarDebug
+> Task :devtools:devtools-dom:bundleLibRuntimeToJarDebug
+> Task :devtools:devtools-storage:bundleLibRuntimeToJarDebug
+> Task :devtools:devtools-performance:bundleLibRuntimeToJarDebug
+> Task :hook:hook-engine:bundleLibRuntimeToJarDebug
+> Task :javascript:js-runtime:bundleLibRuntimeToJarDebug
+> Task :mcp:mcp-resources:bundleLibRuntimeToJarDebug
+> Task :browser:browser-engine:bundleLibRuntimeToJarDebug
+> Task :core:core-network:bundleLibRuntimeToJarDebug
+> Task :mcp:mcp-prompts:bundleLibRuntimeToJarDebug
+> Task :core:core-mcp:bundleLibRuntimeToJarDebug
+> Task :core:core-logging:bundleLibRuntimeToJarDebug
+> Task :core:core-security:bundleLibRuntimeToJarDebug
+> Task :browser:browser-history:bundleLibRuntimeToJarDebug
+> Task :browser:browser-bookmarks:bundleLibRuntimeToJarDebug
+> Task :workspace:workspace-ui:bundleLibRuntimeToJarDebug
+> Task :workspace:workspace-core:bundleLibRuntimeToJarDebug
+> Task :core:core-database:bundleLibRuntimeToJarDebug
+> Task :core:core-ui:bundleLibRuntimeToJarDebug
+> Task :devtools:devtools-protocol:bundleLibRuntimeToJarDebug
+> Task :javascript:js-analysis:bundleLibRuntimeToJarDebug
+> Task :javascript:js-parser:bundleLibRuntimeToJarDebug
+> Task :core:core-common:bundleLibRuntimeToJarDebug
+> Task :browser:browser-bookmarks:processDebugJavaRes
+> Task :browser:browser-engine:processDebugJavaRes
+> Task :browser:browser-history:processDebugJavaRes
+> Task :browser:browser-tabs:processDebugJavaRes
+> Task :browser:browser-ui:processDebugJavaRes NO-SOURCE
+> Task :core:core-common:processDebugJavaRes
+> Task :core:core-database:processDebugJavaRes
+> Task :core:core-logging:processDebugJavaRes
+> Task :core:core-mcp:processDebugJavaRes
+> Task :core:core-network:processDebugJavaRes NO-SOURCE
+> Task :core:core-security:processDebugJavaRes
+> Task :core:core-ui:processDebugJavaRes NO-SOURCE
+> Task :devtools:devtools-console:processDebugJavaRes
+> Task :devtools:devtools-dom:processDebugJavaRes
+> Task :devtools:devtools-network:processDebugJavaRes
+> Task :devtools:devtools-performance:processDebugJavaRes
+> Task :devtools:devtools-protocol:processDebugJavaRes
+> Task :devtools:devtools-storage:processDebugJavaRes
+> Task :hook:hook-engine:processDebugJavaRes
+> Task :javascript:js-analysis:processDebugJavaRes
+> Task :javascript:js-parser:processDebugJavaRes
+> Task :javascript:js-runtime:processDebugJavaRes
+> Task :mcp:mcp-prompts:processDebugJavaRes
+> Task :mcp:mcp-resources:processDebugJavaRes
+> Task :workspace:workspace-core:processDebugJavaRes
+> Task :workspace:workspace-ui:processDebugJavaRes NO-SOURCE
+> Task :browser:browser-ui:bundleLibRuntimeToDirDebug
+> Task :browser:browser-tabs:bundleLibRuntimeToDirDebug
+> Task :devtools:devtools-network:bundleLibRuntimeToDirDebug
+> Task :devtools:devtools-console:bundleLibRuntimeToDirDebug
+> Task :devtools:devtools-dom:bundleLibRuntimeToDirDebug
+> Task :devtools:devtools-storage:bundleLibRuntimeToDirDebug
+> Task :devtools:devtools-performance:bundleLibRuntimeToDirDebug
+> Task :hook:hook-engine:bundleLibRuntimeToDirDebug
+> Task :javascript:js-runtime:bundleLibRuntimeToDirDebug
+> Task :mcp:mcp-resources:bundleLibRuntimeToDirDebug
+> Task :browser:browser-engine:bundleLibRuntimeToDirDebug
+> Task :core:core-network:bundleLibRuntimeToDirDebug
+> Task :mcp:mcp-prompts:bundleLibRuntimeToDirDebug
+> Task :core:core-mcp:bundleLibRuntimeToDirDebug
+> Task :core:core-logging:bundleLibRuntimeToDirDebug
+> Task :core:core-security:bundleLibRuntimeToDirDebug
+> Task :browser:browser-history:bundleLibRuntimeToDirDebug
+> Task :browser:browser-bookmarks:bundleLibRuntimeToDirDebug
+> Task :workspace:workspace-ui:bundleLibRuntimeToDirDebug
+> Task :workspace:workspace-core:bundleLibRuntimeToDirDebug
+> Task :core:core-database:bundleLibRuntimeToDirDebug
+> Task :core:core-ui:bundleLibRuntimeToDirDebug
+> Task :devtools:devtools-protocol:bundleLibRuntimeToDirDebug
+> Task :javascript:js-analysis:bundleLibRuntimeToDirDebug
+> Task :devtools:devtools-debugger:compileDebugKotlin
+> Task :devtools:devtools-debugger:compileDebugJavaWithJavac NO-SOURCE
+> Task :devtools:devtools-debugger:bundleLibCompileToJarDebug
+> Task :devtools:devtools-debugger:bundleLibRuntimeToJarDebug
+> Task :devtools:devtools-debugger:processDebugJavaRes
+> Task :devtools:devtools-debugger:bundleLibRuntimeToDirDebug
+> Task :javascript:js-parser:bundleLibRuntimeToDirDebug
+> Task :core:core-common:bundleLibRuntimeToDirDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :browser:browser-bookmarks:mergeDebugJniLibFolders
+> Task :browser:browser-bookmarks:mergeDebugNativeLibs NO-SOURCE
+> Task :browser:browser-bookmarks:copyDebugJniLibsProjectOnly
+> Task :browser:browser-engine:mergeDebugJniLibFolders
+> Task :browser:browser-engine:mergeDebugNativeLibs NO-SOURCE
+> Task :browser:browser-engine:copyDebugJniLibsProjectOnly
+> Task :browser:browser-history:mergeDebugJniLibFolders
+> Task :browser:browser-history:mergeDebugNativeLibs NO-SOURCE
+> Task :browser:browser-history:copyDebugJniLibsProjectOnly
+> Task :browser:browser-tabs:mergeDebugJniLibFolders
+> Task :browser:browser-tabs:mergeDebugNativeLibs NO-SOURCE
+> Task :browser:browser-tabs:copyDebugJniLibsProjectOnly
+> Task :browser:browser-ui:mergeDebugJniLibFolders
+> Task :browser:browser-ui:mergeDebugNativeLibs NO-SOURCE
+> Task :browser:browser-ui:copyDebugJniLibsProjectOnly
+> Task :core:core-common:mergeDebugJniLibFolders
+> Task :core:core-common:mergeDebugNativeLibs NO-SOURCE
+> Task :core:core-common:copyDebugJniLibsProjectOnly
+> Task :core:core-database:mergeDebugJniLibFolders
+> Task :core:core-database:mergeDebugNativeLibs NO-SOURCE
+> Task :core:core-database:copyDebugJniLibsProjectOnly
+> Task :core:core-logging:mergeDebugJniLibFolders
+> Task :core:core-logging:mergeDebugNativeLibs NO-SOURCE
+> Task :core:core-logging:copyDebugJniLibsProjectOnly
+> Task :core:core-mcp:mergeDebugJniLibFolders
+> Task :core:core-mcp:mergeDebugNativeLibs NO-SOURCE
+> Task :core:core-mcp:copyDebugJniLibsProjectOnly
+> Task :core:core-network:mergeDebugJniLibFolders
+> Task :core:core-network:mergeDebugNativeLibs NO-SOURCE
+> Task :core:core-network:copyDebugJniLibsProjectOnly
+> Task :core:core-security:mergeDebugJniLibFolders
+> Task :core:core-security:mergeDebugNativeLibs NO-SOURCE
+> Task :core:core-security:copyDebugJniLibsProjectOnly
+> Task :core:core-ui:mergeDebugJniLibFolders
+> Task :core:core-ui:mergeDebugNativeLibs NO-SOURCE
+> Task :core:core-ui:copyDebugJniLibsProjectOnly
+> Task :devtools:devtools-console:mergeDebugJniLibFolders
+> Task :devtools:devtools-console:mergeDebugNativeLibs NO-SOURCE
+> Task :devtools:devtools-console:copyDebugJniLibsProjectOnly
+> Task :devtools:devtools-debugger:mergeDebugJniLibFolders
+> Task :devtools:devtools-debugger:mergeDebugNativeLibs NO-SOURCE
+> Task :devtools:devtools-debugger:copyDebugJniLibsProjectOnly
+> Task :devtools:devtools-dom:mergeDebugJniLibFolders
+> Task :devtools:devtools-dom:mergeDebugNativeLibs NO-SOURCE
+> Task :devtools:devtools-dom:copyDebugJniLibsProjectOnly
+> Task :devtools:devtools-network:mergeDebugJniLibFolders
+> Task :devtools:devtools-network:mergeDebugNativeLibs NO-SOURCE
+> Task :devtools:devtools-network:copyDebugJniLibsProjectOnly
+> Task :devtools:devtools-performance:mergeDebugJniLibFolders
+> Task :devtools:devtools-performance:mergeDebugNativeLibs NO-SOURCE
+> Task :devtools:devtools-performance:copyDebugJniLibsProjectOnly
+> Task :devtools:devtools-protocol:mergeDebugJniLibFolders
+> Task :devtools:devtools-protocol:mergeDebugNativeLibs NO-SOURCE
+> Task :devtools:devtools-protocol:copyDebugJniLibsProjectOnly
+> Task :devtools:devtools-storage:mergeDebugJniLibFolders
+> Task :devtools:devtools-storage:mergeDebugNativeLibs NO-SOURCE
+> Task :devtools:devtools-storage:copyDebugJniLibsProjectOnly
+> Task :hook:hook-engine:mergeDebugJniLibFolders
+> Task :hook:hook-engine:mergeDebugNativeLibs NO-SOURCE
+> Task :hook:hook-engine:copyDebugJniLibsProjectOnly
+> Task :javascript:js-analysis:mergeDebugJniLibFolders
+> Task :javascript:js-analysis:mergeDebugNativeLibs NO-SOURCE
+> Task :javascript:js-analysis:copyDebugJniLibsProjectOnly
+> Task :javascript:js-parser:mergeDebugJniLibFolders
+> Task :javascript:js-parser:mergeDebugNativeLibs NO-SOURCE
+> Task :javascript:js-parser:copyDebugJniLibsProjectOnly
+> Task :javascript:js-runtime:mergeDebugJniLibFolders
+> Task :javascript:js-runtime:mergeDebugNativeLibs NO-SOURCE
+> Task :javascript:js-runtime:copyDebugJniLibsProjectOnly
+> Task :mcp:mcp-prompts:mergeDebugJniLibFolders
+> Task :mcp:mcp-prompts:mergeDebugNativeLibs NO-SOURCE
+> Task :mcp:mcp-prompts:copyDebugJniLibsProjectOnly
+> Task :mcp:mcp-resources:mergeDebugJniLibFolders
+> Task :mcp:mcp-resources:mergeDebugNativeLibs NO-SOURCE
+> Task :mcp:mcp-resources:copyDebugJniLibsProjectOnly
+> Task :mcp:mcp-server:mergeDebugJniLibFolders
+> Task :mcp:mcp-server:mergeDebugNativeLibs NO-SOURCE
+> Task :mcp:mcp-server:copyDebugJniLibsProjectOnly
+> Task :mcp:mcp-tools:mergeDebugJniLibFolders
+> Task :mcp:mcp-tools:mergeDebugNativeLibs NO-SOURCE
+> Task :mcp:mcp-tools:copyDebugJniLibsProjectOnly
+> Task :workspace:workspace-core:mergeDebugJniLibFolders
+> Task :workspace:workspace-core:mergeDebugNativeLibs NO-SOURCE
+> Task :workspace:workspace-core:copyDebugJniLibsProjectOnly
+> Task :workspace:workspace-ui:mergeDebugJniLibFolders
+> Task :workspace:workspace-ui:mergeDebugNativeLibs NO-SOURCE
+> Task :workspace:workspace-ui:copyDebugJniLibsProjectOnly
+> Task :app:mergeDebugNativeLibs
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so.
+
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :mcp:mcp-tools:compileDebugKotlin
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/mcp/mcp-tools/src/main/java/com/webreverse/mcp/mcp/tools/BrowserTools.kt:419:79 'val scale: Float' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/mcp/mcp-tools/src/main/java/com/webreverse/mcp/mcp/tools/DebuggerTools.kt:1913:13 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'org.json.JSONObject?'.
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/mcp/mcp-tools/src/main/java/com/webreverse/mcp/mcp/tools/DebuggerTools.kt:1913:13 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'org.json.JSONObject?'.
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/mcp/mcp-tools/src/main/java/com/webreverse/mcp/mcp/tools/terminal/HostToolsDownloader.kt:539:64 'val nextTarEntry: TarArchiveEntry!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/mcp/mcp-tools/src/main/java/com/webreverse/mcp/mcp/tools/terminal/HostToolsDownloader.kt:542:46 'val nextTarEntry: TarArchiveEntry!' is deprecated. Deprecated in Java.
+
+> Task :mcp:mcp-tools:compileDebugJavaWithJavac NO-SOURCE
+> Task :mcp:mcp-tools:bundleLibRuntimeToJarDebug
+> Task :mcp:mcp-tools:bundleLibCompileToJarDebug
+> Task :mcp:mcp-tools:processDebugJavaRes
+> Task :mcp:mcp-tools:bundleLibRuntimeToDirDebug
+> Task :mcp:mcp-server:compileDebugKotlin
+> Task :mcp:mcp-server:compileDebugJavaWithJavac NO-SOURCE
+> Task :mcp:mcp-server:bundleLibCompileToJarDebug
+> Task :mcp:mcp-server:bundleLibRuntimeToJarDebug
+> Task :mcp:mcp-server:processDebugJavaRes
+> Task :mcp:mcp-server:bundleLibRuntimeToDirDebug
+> Task :app:mergeLibDexDebug
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/app/src/main/java/com/webreverse/mcp/MainActivity.kt:49:20 'var isStatusBarContrastEnforced: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/app/src/main/java/com/webreverse/mcp/keepalive/KeepAliveService.kt:191:14 'fun setPriority(p0: Int): Notification.Builder!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/app/src/main/java/com/webreverse/mcp/keepalive/KeepAliveService.kt:191:39 'static field PRIORITY_LOW: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/app/src/main/java/com/webreverse/mcp/keepalive/KeepAliveService.kt:193:14 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/app/src/main/java/com/webreverse/mcp/ui/terminal/FileManagerView.kt:138:39 'val Icons.Filled.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack.
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/app/src/main/java/com/webreverse/mcp/ui/terminal/TerminalScreen.kt:398:35 'constructor(capitalization: KeyboardCapitalization = ..., autoCorrect: Boolean, keyboardType: KeyboardType = ..., imeAction: ImeAction = ..., platformImeOptions: PlatformImeOptions? = ..., showKeyboardOnFocus: Boolean? = ..., hintLocales: LocaleList? = ...): KeyboardOptions' is deprecated. Please use the new constructor that takes optional autoCorrectEnabled parameter.
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/app/src/main/java/com/webreverse/mcp/ui/terminal/TerminalScreen.kt:456:39 'val Icons.Filled.Input: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Input.
+w: file:///home/runner/work/WebReverseMCP/WebReverseMCP/app/src/main/java/com/webreverse/mcp/ui/workspace/WorkspaceScreen.kt:380:35 'val Icons.Filled.Note: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Note.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+BUILD SUCCESSFUL in 8m 35s
+582 actionable tasks: 412 executed, 170 from cache

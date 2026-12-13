@@ -1,0 +1,11 @@
+build_ok=1
+commit=5aeb8d1ed842432d0b66b167866fd5ad7cfe32b3
+branch=fix/p0-lifecycle
+run=49080575402
+time=2026-12-13T07:21:19Z
+---- apk outputs ----
+total 28876
+drwxr-xr-x 2 runner runner     4096 Dec 13 07:21 .
+drwxr-xr-x 3 runner runner     4096 Dec 13 07:21 ..
+-rw-r--r-- 1 runner runner 29553539 Dec 13 07:21 app-debug.apk
+-rw-r--r-- 1 runner runner      414 Dec 13 07:21 output-metadata.json
