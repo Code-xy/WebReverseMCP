@@ -299,15 +299,15 @@ object ProtoDecodeTools {
                 cost = 1,
                 reliability = 95,
             ) { args ->
-                val dataText = deps.str(args, "data")
+                val dataText = f.str(args, "data")
                 if (dataText.isBlank()) {
                     return@tool McpToolResult.error(
                         "NO_DATA",
                         "缺少 data 参数（hex 或 base64）。可先调 network.get_response_body 获取。",
                     )
                 }
-                val encoding = deps.str(args, "encoding", "auto")
-                val mode = deps.str(args, "mode", "auto")
+                val encoding = f.str(args, "encoding", "auto")
+                val mode = f.str(args, "mode", "auto")
 
                 val bytes = try {
                     decodeInput(dataText, encoding)
