@@ -95,7 +95,7 @@ object ApiExportTools {
         }
     }
 
-    private fun entries(deps: ToolDependencies): List<NetworkEntry> = runCatching {
+    private suspend fun entries(deps: ToolDependencies): List<NetworkEntry> = runCatching {
         val engine = deps.activeSession().engine
         deps.networkInspector.getEntries(engine)
     }.getOrDefault(emptyList())
