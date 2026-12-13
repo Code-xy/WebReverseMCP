@@ -55,6 +55,8 @@ jobs:
         run: |
           rm -rf /tmp/pub && mkdir -p /tmp/pub
           cp /tmp/build.log /tmp/pub/build.log 2>/dev/null || echo "(no build.log)" > /tmp/pub/build.log
+          # 把产物 APK 一并推送，便于外部直接取用（无需 Actions 权限）
+          cp app/build/outputs/apk/debug/*.apk /tmp/pub/ 2>/dev/null || true
           {
             echo "build_ok=${BUILD_OK}"
             echo "commit=${GITHUB_SHA}"
